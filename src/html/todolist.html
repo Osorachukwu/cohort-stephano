@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="../output.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="flex justify-between items-center px-10 py-2">
+        <p>TaskFlow</p>
+        <div class="flex  items-center">
+            <button>☀</button>
+            <div class="h-8 w-8 rounded-full border"></div>
+
+        </div>
+    </div>
+
+    <div class="relative h-[80vh]">
+        <img src="../assets/hero_bg.png" alt="" class="absolute w-full h-full">
+
+        <div class="absolute min-w-3xl top-1/2 left-1/2 -translate-1/2 p-8 rounded-md bg-white/80 bg-blur-sm">
+            <p class="text-center font-semibold text-4xl mb-8">Whats on your mind today?</p>
+            <form action="" class="flex gap-2">
+                <input type="text" placeholder="Add a new task..." class="w-full bg-white h-12 rounded-md px-4">
+                <button type="button" class="add-btn bg-cyan-400 px-8 py-2 rounded-md font-semibold">Add</button>
+            </form>
+        </div>
+    </div>
+    <!--  -->
+    <div class="max-w-7xl mx-auto">
+        <div class="flex justify-between px-3">
+            <div>
+                <p>Daily Task</p>
+                <p>Daily Task</p>
+            </div>
+
+            <div>
+                <p>Progress</p>
+            </div>
+        </div>
+        <!-- New Tasks -->
+        <ul class="my-10 space-y-2">
+            <!-- <li class="border flex justify-between items-center py-6 px-3 rounded-md">
+                <div class="flex gap-4 items-center">
+                    <div class="h-4 w-4 border rounded-md flex justify-center items-center text-xs ">
+                        <p class="hidden">✔</p>
+                    </div>
+                    <p>Review quaterly finiancial projections</p>
+                </div>
+                <button>🗑</button>
+            </li> -->
+        </ul>
+    </div>
+
+    <script>
+        let todoInput = document.querySelector("input");
+        let addBtn = document.querySelector(".add-btn");
+        let todoContainer = document.querySelector("ul");
+        let listItem = document.createElement("li");
+        listItem.classList.add("border", "flex", "justify-between", "items-center", "py-6", "px-3", "rounded-md")
+        let themeSwitch = document.querySelector("button")
+        console.log(themeSwitch);
+
+        themeSwitch.addEventListener("click", ()=> {
+            document.body.classList.toggle("bg-black")
+            document.body.classList.toggle("text-white")
+            
+
+            if (document.body.classList.contains("bg-black")) {
+                themeSwitch.textContent = "☀"
+            } else {
+                themeSwitch.textContent = "🌙"
+            }
+        })
+
+
+        addBtn.addEventListener("click", () => {
+            if (todoInput.value === "") {
+                alert("Write something")
+            } else {
+                let newItem = document.createElement("li")
+                newItem.classList.add("border", "flex", "justify-between", "items-center", "py-4", "px-3", "rounded-md")
+
+                let leftItem = document.createElement("div");
+                leftItem.classList.add("flex", "gap-4", "items-center");
+
+                let checkbox = document.createElement("div");
+                checkbox.classList.add("h-4", "w-4", "border", "rounded-md", "flex", "justify-center", "items-center", "text-xs")
+                let checkText = document.createElement("p")
+                checkText.classList.add("hidden")
+                checkText.textContent = "✔"
+
+                let todoText = document.createElement("p")
+                todoText.textContent = todoInput.value;
+
+                let delBtn = document.createElement("button")
+                delBtn.textContent = "🗑"
+
+
+                newItem.appendChild(leftItem);
+                leftItem.appendChild(checkbox)
+                leftItem.appendChild(todoText)
+                newItem.appendChild(delBtn);
+                checkbox.appendChild(checkText)
+
+
+                // todoContainer.insertBefore(newItem, todoContainer.firstChild);
+                todoInput.value = "";
+                console.log(newItem)
+
+                // Checked
+                checkbox.addEventListener("click", ()=> {
+                    // todoText.setAttribute("style", "text-decoration: line-through; color: gray")
+                // checkbox.textContent = "✔"
+
+                    todoText.classList.toggle("line-through")
+                    checkText.classList.toggle("hidden")
+
+                })
+               
+
+                // Delete button
+                delBtn.addEventListener("click", ()=> {
+                    todoContainer.removeChild(newItem)
+                })
+            }
+        })
+    </script>
+
+</body>
+
+</html>
+
+<!-- if (todoInput.value === "") {
+                alert("You havent written anything")
+            } else {
+                
+                listItem.innerHTML += `
+                <div class="flex gap-4 items-center">
+                    <div class="h-4 w-4 border rounded-md"></div>
+                    <p>${todoInput.value}</p>
+                    </div>
+                    `
+                    todoContainer.appendChild(listItem)
+                todoInput.value = "";
+            } -->
+
+<!-- <script>
+        
+
+        
+
+        
+
+
+    </script> -->
